@@ -1,0 +1,40 @@
+{
+  "name": "@velutinous/licensecheck",
+  "version": "1.0.0",
+  "description": "Audit your dependencies' licenses for compatibility with your project's own license.",
+  "type": "module",
+  "license": "MIT",
+  "author": "velutinous",
+  "homepage": "https://github.com/velutinous/licensecheck",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/velutinous/licensecheck.git"
+  },
+  "bin": {
+    "licensecheck": "scripts/licensecheck.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "skills",
+    "commands"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "license",
+    "spdx",
+    "compliance",
+    "dependencies",
+    "gpl",
+    "copyleft",
+    "audit"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
