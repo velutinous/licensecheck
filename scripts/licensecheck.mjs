@@ -15,6 +15,17 @@ import { resolve, join } from "node:path";
 import { checkDependencies } from "../lib/policy.js";
 import { collectDeps } from "../lib/collect.js";
 
+// --exit-zero: print the same report but always exit 0. The slash command
+// passes it, because Claude Code throws away the output of a command that
+// exits non-zero, and a report of problems is exactly what Claude should see.
+const EXIT_ZERO = process.argv.includes("--exit-zero");
+if (EXIT_ZERO) {
+  process.argv = process.argv.filter((arg) => arg !== "--exit-zero");
+  // Keep the whole report, error messages included, on stdout.
+  process.stderr.write = process.stdout.write.bind(process.stdout);
+}
+const exit = (code) => process.exit(EXIT_ZERO ? 0 : code);
+
 function parseArgs(argv) {
   const opts = { root: process.cwd(), allow: [], json: false, help: false };
   for (let i = 0; i < argv.length; i++) {
@@ -56,6 +67,7 @@ Options:
   --root DIR          project root (default: current directory)
   --allow NAME|SPDX   accept a package by name or license id (repeatable, comma-ok)
   --json              machine-readable output
+  --exit-zero         report flagged licenses but always exit 0
   -h, --help          show this help
 
 Exit code 1 when any dependency is flagged.`;
@@ -141,4 +153,4 @@ function main() {
   return summary.shouldFail ? 1 : 0;
 }
 
-process.exit(main());
+exit(main());

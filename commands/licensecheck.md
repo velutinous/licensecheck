@@ -1,12 +1,13 @@
 ---
 description: Audit dependency licenses for compatibility with this project's license
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/licensecheck.mjs" *)
 ---
 
 Audit this project's dependency licenses and report compatibility risk.
 
 Run the checker from the project root:
 
-!`node "${CLAUDE_PLUGIN_ROOT}/scripts/licensecheck.mjs" $ARGUMENTS`
+!`node "${CLAUDE_PLUGIN_ROOT}/scripts/licensecheck.mjs" --exit-zero $ARGUMENTS`
 
 Then, based on the output above:
 

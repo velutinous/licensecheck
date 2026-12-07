@@ -1,6 +1,6 @@
 {
   "name": "@velutinous/licensecheck",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Audit your dependencies' licenses for compatibility with your project's own license.",
   "type": "module",
   "license": "MIT",

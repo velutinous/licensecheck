@@ -1,6 +1,7 @@
 ---
 name: licensecheck
 description: Use when adding dependencies, preparing a release, or reviewing whether a project's dependency licenses are compatible with its own license (e.g. a GPL or AGPL package pulled into an MIT project). Audits installed licenses and flags redistribution risk.
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/licensecheck.mjs" *)
 ---
 
 # licensecheck
@@ -21,7 +22,7 @@ project is distributed. A practical risk check, not legal advice.
 From the project root, with dependencies installed (`node_modules` present):
 
 ```bash
-node scripts/licensecheck.mjs
+node "${CLAUDE_PLUGIN_ROOT}/scripts/licensecheck.mjs"
 ```
 
 Options:

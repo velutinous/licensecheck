@@ -9,7 +9,7 @@ A practical risk surface. **Not legal advice** — for anything load-bearing,
 talk to counsel.
 
 - Zero dependencies. Node ≥ 20.
-- Works as a CLI, a Claude Code plugin (skill + `/licensecheck` command), and
+- Works as a CLI, a Claude Code plugin (skill + `/licensecheck:licensecheck` command), and
   a GitHub Action step (exits non-zero on a flagged license).
 - Reads the real `license` field from every installed package — the modern
   string form, the old `{ type }` object, and the deprecated `licenses[]`
@@ -20,7 +20,7 @@ talk to counsel.
 From your project root, with dependencies installed:
 
 ```bash
-npx @velutinous/licensecheck
+npx -y github:velutinous/licensecheck
 ```
 
 Or clone and run directly:
@@ -88,27 +88,36 @@ constrain a more permissively-licensed project.
   with:
     node-version: 22
 - run: npm ci
-- run: npx @velutinous/licensecheck
+- run: npx -y github:velutinous/licensecheck
 ```
 
 The step fails the build on any flagged license. Record a reviewed exception
 with `--allow`:
 
 ```yaml
-- run: npx @velutinous/licensecheck --allow some-gpl-lib
+- run: npx -y github:velutinous/licensecheck --allow some-gpl-lib
 ```
 
 ## Use it in Claude Code
 
 ```
-/plugin marketplace add velutinous/licensecheck
+/plugin marketplace add velutinous/claude-plugins
 /plugin install licensecheck@velutinous
 ```
 
-Then run `/licensecheck` in any project, or let the `licensecheck` skill kick
-in when you add dependencies or prepare a release.
+The first line adds [one marketplace](https://github.com/velutinous/claude-plugins) that holds all of my Claude Code plugins; you only need it once.
+
+Then run `/licensecheck:licensecheck` in any project (typing `/licensecheck` finds
+it in the menu), or let the `licensecheck` skill kick in when you add
+dependencies or prepare a release.
 
 ## As a library
+
+The package is not on npm; install it from GitHub:
+
+```bash
+npm install github:velutinous/licensecheck
+```
 
 ```js
 import { classifyLicense, checkDependencies } from "@velutinous/licensecheck";
